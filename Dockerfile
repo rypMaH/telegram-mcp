@@ -62,4 +62,7 @@ ENV TELEGRAM_API_ID="" \
     TELEGRAM_SESSION_NAME="telegram_mcp_session" \
     TELEGRAM_SESSION_STRING=""
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
+    CMD ["python", "-c", "import os, socket; t = os.getenv('MCP_TRANSPORT', 'stdio').lower(); s = socket.create_connection(('127.0.0.1', int(os.getenv('MCP_PORT', '8765'))), timeout=4) if t in ('http', 'sse') else None; s and s.close()"]
+
 CMD ["python", "main.py"]
