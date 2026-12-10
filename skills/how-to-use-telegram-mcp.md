@@ -12,7 +12,7 @@ The **Telegram MCP Server** bridges frontier AI assistants (Claude Desktop, Clau
 
 ## 2. Requirements
 
-- **Python:** 3.10 or higher.
+- **Python:** 3.11 or higher.
 - **Telegram API Credentials:** `api_id` and `api_hash` obtained from [my.telegram.org/apps](https://my.telegram.org/apps).
 - **Telegram Session:** A valid session string or Telethon `.session` file.
 - **MCP Client Host:** Claude Desktop, Cursor, Claude Code, or any MCP-compatible environment.
@@ -70,6 +70,8 @@ TELEGRAM_EXPOSED_TOOLS=all
 # Comma-separated list of allowed marked chat IDs or usernames
 # (user 12345678, basic group -4567, channel/supergroup -100123456789)
 # TELEGRAM_ALLOWED_CHAT_IDS=12345678,-100123456789,@my_private_group
+# "<chat>:<topic id>" allows only that forum topic of a chat (ids from list_topics)
+# TELEGRAM_ALLOWED_CHAT_IDS=-100123456789:163
 
 # Optional: File Upload Security Roots (Enforce strict path boundaries)
 # Comma-separated absolute paths where file uploads/downloads are allowed
